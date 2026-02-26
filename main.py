@@ -59,7 +59,7 @@ async def join_call(agent: Agent, call_type: str, call_id: str, **kwargs) -> Non
     async with agent.join(call):
         # all LLMs support a simple_response method and a more advanced native method (so you can always use the latest LLM features)
         await agent.llm.simple_response(
-            text="Say hi. After the user does their posture to make exercise offer helpful feedback."
+            text="Say hi and explain what you can do. After the user does their posture to make exercise offer helpful feedback."
         )
         # Gemini's native API is available here
         # agent.llm.send_realtime_input(text="Hello world")
