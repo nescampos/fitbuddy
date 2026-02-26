@@ -3,7 +3,7 @@ import logging
 from dotenv import load_dotenv
 from vision_agents.core import Agent, Runner, User
 from vision_agents.core.agents import AgentLauncher
-from vision_agents.plugins import getstream, openai
+from vision_agents.plugins import getstream, openai, deepgram
 
 logger = logging.getLogger(__name__)
 
@@ -13,9 +13,11 @@ load_dotenv()
 async def create_agent(**kwargs) -> Agent:
     agent = Agent(
         edge=getstream.Edge(),  # use stream for edge video transport
-        agent_user=User(name="AI personal trainer"),
+        agent_user=User(name="AI personal trainer", id="personal_trainer_agent"),
         instructions="Read @personal_trainer.md",  # read the personal trainer markdown instructions
-        llm=openai.LLM(model="gpt-4o-mini")
+        llm=openai.LLM(model="gpt-4o-mini"),
+        stt=deepgram.STT(),
+        tts=deepgram.TTS()
     )
     return agent
 
